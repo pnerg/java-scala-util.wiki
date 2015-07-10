@@ -22,3 +22,19 @@ Either use the implementation directly:
 `Option<String> option = new Some("Peter is Great!");`  
 or use the factory/apply method from the Option:  
 `Option<String> option = Option.apply("Peter is Great!");`
+
+### None
+Represents an empty Option.  
+Empty in the sense of not holding any value. In Java you would normally represent this by null.  
+But null is ugly and cannot be used in programming without constant null checking.  
+None allows for programmatic usage performing no actions.
+Creating Options of type None is straightforward.  
+Either use the implementation directly:  
+`Option<String> option = new None<>();`  
+or use the factory/apply method from the Option:  
+`Option<String> option = Option.apply(null);`  
+Note the null value provided to apply will yield an Option of type None.  
+The factory/apply method is preferred as it will return the singleton None since it anyways cannot represent a state, therefore reducing creation of unnecessary object instances.
+
+###Examples
+T.B.D
