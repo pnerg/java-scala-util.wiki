@@ -10,7 +10,7 @@ An example is the Map interface in Java. Performing a get(...) on the Map will y
 In Scala you'll get an Option which may contain a value or None in case there was no such key.
 
 Example of usage:  
-`Option<UserData> getUser(String userName)`
+```Option<UserData> getUser(String userName)```
 
 ### Some
 Represents an Option holding a non-null value.  
