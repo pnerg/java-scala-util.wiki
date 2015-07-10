@@ -9,9 +9,6 @@ An example is the Map interface in Java. Performing a get(...) on the Map will y
 
 In Scala you'll get an _Option_ which may contain a value or _None_ in case there was no such key.
 
-Example of usage:  
-```Option<UserData> getUser(String userName)```
-
 ### Some
 Represents an _Option_ holding a non-null value.  
 Null values are not allowed as they're by default a non-value and therefore are mapped to _None_.  
@@ -35,4 +32,20 @@ Note the null value provided to apply will yield an _Option_ of type _None_.
 The factory/apply method is preferred as it will return the singleton _None_ since it anyways cannot represent a state, therefore reducing creation of unnecessary object instances.
 
 ###Examples
-T.B.D
+The most obvious use case for Options are as return type from methods instead of possible null values.  
+E.g. the following operations returns a _UserData_ object if a user with the provided name exists, _None_ otherwise.
+```Option<UserData> getUser(String userName)```
+
+Consider the following code snippet. The MBean Server in this case is optional.  
+The classical way would have been to have code that did something like this
+```
+MBeanServer server = ...
+if(server != null) 
+  server.registerMBean(..., ...);
+```
+
+Now consider using Option that allows for neater programming constructs.
+```
+Option<MBeanServer> option = ...;
+option.forEach(server -> server.registerMBean(..., ...));
+``` 
