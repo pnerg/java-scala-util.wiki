@@ -73,7 +73,7 @@ public SomeClass(Option<SomeListener> listener) {
 }
 
 public void notifySomething(final String message)  {
-  listener.forEach(l - l.notify(message))
+  listener.forEach(l -> l.notify(message))
 }
 ```
 
