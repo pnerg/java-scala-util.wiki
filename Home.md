@@ -4,6 +4,7 @@ The aim with these _utility_ classes is to provide neat and concise programming 
 Each construct is explained with examples on their own page.
 
 * [Option/Some/None](https://github.com/pnerg/java-scala-util/wiki/option)
+* [Try/Success/Failure](https://github.com/pnerg/java-scala-util/wiki/try)
 
 ## Requirements
 
