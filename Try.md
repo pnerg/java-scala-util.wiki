@@ -18,6 +18,8 @@ Try<SomeData> result = executeSomeOp(SomeInput value);
 ```
 The benefit with the above approach is that the the method _executeSomeOp_ can now be chained into multi-threaded construct that for example produces a Stream of _Try<SomeData>_. There's no exception raised from the method hence it will not stop execution. 
 
+Now the idea is not to go ballistics and replace every throw of an exception with returning _Try_ instances. It's as everything else a tool that should be used where it fits best.
+
 ##Success
 Represents the 'successful' implementation of _Try_.  
 Creating _Success_ instances can be done directly: 
@@ -44,7 +46,43 @@ Please note that creating an instance of _Failure_ requires providing a non-null
 
 ##Examples
 
-#Dealing with multiple responses
+###Replacing throws
+Let's consider a small method that reads the first line in a file and returns that.  
+Could be written as this:  
+```java
+public String readFirstLineFromFile(String file) throws FileNotFoundException, IOException {
+  try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
+    return r.readLine();
+   }
+}
+```
+Which then forces you to write defensive try-catch clauses:
+```java
+String s = null;
+try {
+  s = readFirstLineFromFile("somefile.txt");
+catch(IOException ex) {
+  s = "Some default text";
+}
+```
+
+A small modification to the method could be:
+```java
+public Try<String> readFirstLineFromFile(String file) throws FileNotFoundException, IOException {
+  try {
+    try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
+      return Try.apply(r.readLine());
+     }
+  } catch (IOException ex) {
+     return new Failure(ex);
+  }
+}
+```
+Then performing the same usage pattern would yield:
+```java
+String s = readFirstLineFromFile("somefile.txt").getOrElse(() -> "Some default text");
+```
+###Dealing with multiple responses
 Let's say you have a program that concurrently performs some calculation and has stored the result as _Try_ instances in a list.  
 Using Java 8 and Lambda you can now do really nice constructs.
 ```java
@@ -52,6 +90,5 @@ List<Try<String>> responses = ...;
 responses.stream().filter(t -> t.isSuccess()).map(t -> t.orNull()).forEach(s -> System.out.println(s));
 ```
 In the example I've filtered and kept all _Success_ values and then mapped them to their values (orNull is just to skip the exception handling) and then printed them.
-
 
 
