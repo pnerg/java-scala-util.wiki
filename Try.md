@@ -40,10 +40,18 @@ or using the factory/apply method on _Try_
 ```java
 Try<Object> t = Try.apply(new Exception("Things went...kaboom"));
 ```
+Please note that creating an instance of _Failure_ requires providing a non-null Throwable, i.e. _null_ values are not allowed.
 
 ##Examples
 
+#Dealing with multiple responses
+Let's say you have a program that concurrently performs some calculation and has stored the result as _Try_ instances in a list.  
+Using Java 8 and Lambda you can now do really nice constructs.
 ```java
+List<Try<String>> responses = ...;
+responses.stream().filter(t -> t.isSuccess()).map(t -> t.orNull()).forEach(s -> System.out.println(s));
 ```
+In the example I've filtered and kept all _Success_ values and then mapped them to their values (orNull is just to skip the exception handling) and then printed them.
+
 
 
