@@ -126,4 +126,9 @@ Let's give a more elaborate example. You have a list with results of type _Try_ 
 List<Try<String>> results = ...;
 results.stream().filter(t -> t.isFailure()).map(t -> t.failed()).forEach(t -> System.out.println(t.orNull().getMessage()));
 ``` 
+The same statement as above but with a different flavor:
+```java
+results.stream().filter(Try::isFailure).map(Try::failed).forEach(t -> System.out.println(t.orNull().getMessage()));
+``` 
+
 First we filter out all _Failure_ then we map these to _Success_ and lastly print the message from each _Throwable_
