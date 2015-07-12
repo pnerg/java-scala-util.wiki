@@ -46,6 +46,24 @@ Please note that creating an instance of _Failure_ requires providing a non-null
 
 ##Examples
 
+###Try as Iterable
+The _Try_ interface extends [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html) thus it can be used in loops as any collection.   
+In practice this means that _Succesful_ behaves as a collection with a single value and _Failure_ is empty.
+
+E.g. consider the _Try_ 
+```java
+Try<String> t = ...;
+```       
+Can be used in the imperative loop:
+```java        
+for(String s : t) 
+  System.out.println(s);
+```       
+But since it's an _Iterable_ it can also use the more functional approach:        
+```java
+t.forEach(s->System.out.println(s));
+```       
+
 ###Replacing throws
 Let's consider a small method that reads the first line in a file and returns that.  
 Could be written as this:  
@@ -91,4 +109,21 @@ responses.stream().filter(t -> t.isSuccess()).map(t -> t.orNull()).forEach(s -> 
 ```
 In the example I've filtered and kept all _Success_ values and then mapped them to their values (orNull is just to skip the exception handling) and then printed them.
 
+###Converting a Failure to a Success
+Let's say you have a _Try_ that is a _Failure_ and you want to access the wrapped _Throwable_.   
+For this you use the method _failed_, it will return a _Success_ containing the _Throwable_ from you _Failure_.   
+E.g.:
+```java
+Try<String> failure = new Failure<>(new Exception("Error, terror!!!"));
+Try<Throwable> success = failure.failed();
+Throwable t = success.orNull();
+```
+The last _orNull_ is to avoid exception handling that the method _get_ forces you to. In practice _null_ can never be returned as a _Failure_ always contains a _Throwable_ thus mapping to a _Success<Throwable>_ always with a value.  
 
+Let's give a more elaborate example. You have a list with results of type _Try_ that you would like to print the message for every _Failure_ type.
+
+```java
+List<Try<String>> results = ...;
+results.stream().filter(t -> t.isFailure()).map(t -> t.failed()).forEach(t -> System.out.println(t.orNull().getMessage()));
+``` 
+First we filter out all _Failure_ then we map these to _Success_ and lastly print the message from each _Throwable_
