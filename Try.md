@@ -111,7 +111,7 @@ In the example I've filtered and kept all _Success_ values and then mapped them 
 
 ###Converting a Failure to a Success
 Let's say you have a _Try_ that is a _Failure_ and you want to access the wrapped _Throwable_.   
-For this you use the method _failed_, it will return a _Success_ containing the _Throwable_ from you _Failure_.   
+For this you use the method _failed_, it will return a _Success_ containing the _Throwable_ from your _Failure_.   
 E.g.:
 ```java
 Try<String> failure = new Failure<>(new Exception("Error, terror!!!"));
