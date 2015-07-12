@@ -9,6 +9,7 @@ An example is the Map interface in Java. Performing a get(...) on the Map will y
 
 In Scala you'll get an _Option_ which may contain a value or _None_ in case there was no such key.
 
+
 ## Some
 Represents an _Option_ holding a non-null value.  
 Null values are not allowed as they're by default a non-value and therefore are mapped to _None_.  
@@ -50,6 +51,24 @@ E.g. the following operations returns a _UserData_ object if a user with the pro
 Option<UserData> getUser(String userName)
 ```
 
+###Option as Iterable
+The _Option_ interface extends [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html) thus it can be used in loops as any collection.   
+In practice this means that _Some_ behaves as a collection with a single value and _None_ is empty.
+
+E.g. consider the _Option_ 
+```java
+Option<String> option = ...;
+```       
+Can be used in the imperative loop:
+```java        
+for(String s : option) 
+  System.out.println(s);
+```       
+But since it's an _Iterable_ it can also use the more functional approach:        
+```java
+option.forEach(s->System.out.println(s));
+```       
+
 ###Replacing ugly if-not-null checks
 Consider the following code snippet. The Listener in this case is optional.  
 The classical way would have been to have code that did something like this  
@@ -83,3 +102,16 @@ One can in a single statement replace the if-null-then-default code construct by
 Option<String> option = ...;   
 String value = option.getOrElse(() -> "Some default value");
 ```
+
+##Why not Optional
+In Java8 Oracle has released their own version called [Optional](https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html). So why not use it?   
+I personally don't like it. First off it's not an Iterable nor does it provide access to the Stream API.   
+This makes their _Optional_ stand out in the way that the methods you can apply on it don't have a consistent look and feel compared to the ones you can perform on a collection.
+E.g.  
+The _ifPresent_ method is equivalent to the _forEach_ but has a strange name to it.  
+_IfPresent_ sounds like it should return a _boolean_ not have a side effect by taking a consumer
+```java   
+ifPresent(Consumer<? super T> consumer)
+```
+I pretty much see the _Option_ as a single/empty sized collection and it should therefore behave as a collection.  
+Also the rather  
