@@ -114,4 +114,14 @@ _IfPresent_ sounds like it should return a _boolean_ not have a side effect by t
 ifPresent(Consumer<? super T> consumer)
 ```
 I pretty much see the _Option_ as a single/empty sized collection and it should therefore behave as a collection.  
-Also the rather  
+Also the rather iffy way of constructing an _Optional_ bugs me.  
+```java   
+Optional.of(...)
+//and 
+Optional.ofNullable(...)
+```
+If you would supply a _null_ value to the _of_ method it would throw a NullPointerException.  
+This is just odd, why would you have an _Optional_ that anyways only can be of type _Some_?  
+So you as programmer is forced to use the _ofNullable_ method in case you want to avoid null checking your input.  
+
+Anyways these are some of the things that I don't like about the _Optional_ implementation hence my own more Scala like _Option_ is provided.
