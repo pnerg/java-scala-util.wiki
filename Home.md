@@ -1,10 +1,13 @@
 # Introduction
 
 The aim with these _utility_ classes is to provide neat and concise programming patterns.  
-Each construct is explained with examples on their own page.
+Each construct is explained with examples on their own page.  
+The following three types are all what is known as container types.  
+They represent various use cases, such as containing one or zero value (Option), one of two values (Either) and value or exception (Try)
 
 * [Option/Some/None](https://github.com/pnerg/java-scala-util/wiki/option)
 * [Try/Success/Failure](https://github.com/pnerg/java-scala-util/wiki/try)
+* [Either/Left/Right](https://github.com/pnerg/java-scala-util/wiki/either)
 
 ## Requirements
 
