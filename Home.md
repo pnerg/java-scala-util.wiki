@@ -21,16 +21,16 @@ The binaries can be downloaded from [Maven Central](http://search.maven.org/).
 <dependency>
     <groupId>org.dmonix.functional</groupId>
     <artifactId>java-scala-utils</artifactId>
-    <version>1.0</version>
+    <version>1.1</version>
 </dependency>
 
 ```
 ###Ivy
 ```xml
-<dependency org="org.dmonix.functional" name="java-scala-utils" rev="1.0"/>
+<dependency org="org.dmonix.functional" name="java-scala-utils" rev="1.1"/>
 ```
 
 ###Gradle
 ```
-compile 'org.dmonix.functional:java-scala-utils:1.0'
+compile 'org.dmonix.functional:java-scala-utils:1.1'
 ```
