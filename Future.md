@@ -21,9 +21,39 @@ public Future<String> echoName(String name) {
 
 ##Promise
 The Promise is the promise to deliver a value at some time in the future.  
-This is the handle the actual computation side of of the job uses. Once a job is finished it will report the outcome to the Promise which in turn relays it to the Future the client/application is monitoring.
+This is the handle the actual computation side of of the job uses. Once a job is finished it will report the outcome to the Promise which in turn relays it to the Future the client/application is monitoring.  
+A promise can be fulfilled either by invoking _success_ or _failire_ but not both. Nor can _success_/_failure_ be invoked twice.  
+The principle is that a Promise will deliver exactly one successful or failure response.  
+The successful response is of any type whilst the failure is expected to be of type (or subclass of) Throwable.
 
 ##Future
 The Future is the bearer of a value-to-be, an execution yet to be finished.  
 The purpose is to have a placeholder for a value from an asynchronous computation.  
 In contrast to the [java.util.concurrent.Future](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Future.html) provided in the SDK this Future is designed for non-blocking operation. The idea is to let the user/developer decide whether to block for an answer to have the answer passed as an event via one of the several subscription possibilities.
+
+##Examples
+
+###Asynchronous/event based responses
+As mentioned the difference to the Future provided in the Java SDK this implementation is by nature non-blocking.   
+The way to receive the responses is via a series of event handlers.  
+One can choose which types of responses to receive notification for: successful, failure or a combination of both.
+Let's for the sake of examples assume this Future:   
+```java
+Future<String> future = ...
+```
+To receive a successful response one installs a success listener:
+```java
+future.onSuccess(s -> System.out.println(s));
+```
+To receive a failure response one installs a failure listener:
+```java
+future.onFailure(ex -> System.out.println(ex.getMessage()));
+```
+
+Of course both listeners can be installed on the same Future. In fact one can install multiple listeners of the same type to the Future. Thus multiple clients can receive notifications from the same Future instance.  
+
+Should one want to get notified of either outcome successful/failure then there is the possibility to install a handler that listens to both outcomes.  
+Using the _onComplete_ you'll get a _Try<T>_ handed to you letting you decide whether it's a success/failure.
+```java
+future.onComplete(t -> System.out.println(t.isSuccess()));
+```
