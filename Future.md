@@ -66,6 +66,18 @@ The method _result_ allows you to block for a result for a provided duration.
 Any successful result is produced as a return whilst failure responses are thrown as exceptions. 
 ```java
 Future<String> future = ...
-String result = future.result(5. TimeUnit.seconds);
+String result = future.result(5, TimeUnit.SECONDS);
 ```
+
+###Mapping Futures
+One intriguing concept is to map a _Future_ to some other _Future_.   
+Now this may seem completely out of place but let's take this simple example where we have a _Future_ of the type _String_ which we intend to make to a _Future_ of numerical type.
+
+```java
+Future<String> future = ...
+//our mapping function simply takes the length of the string
+Future<Integer> mapped =  = future..map(s -> s.length());
+mapped.onSuccess(length -> System.out.println("The string was this long:"+length));
+```
+There's still no data in the _Future_ until it has been completed but when the original _Future_ is completed with a _String_ our mapped one is immediately completed with an _Integer_ representing the length of the string.  
  
