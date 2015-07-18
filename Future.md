@@ -29,7 +29,7 @@ The successful response is of any type whilst the failure is expected to be of t
 ##Future
 The Future is the bearer of a value-to-be, an execution yet to be finished.  
 The purpose is to have a placeholder for a value from an asynchronous computation.  
-The Future is designed for a single value response, if you are looking for a mechanism to provide 0..n amount of responses I'd suggest you look at the _Observable_ pattern provided in the reactive pattern.   
+The Future is designed for a single value response, if you are looking for a mechanism to provide 0..n amount of responses I'd suggest you look at the _Observable_ mechanism provided in the reactive pattern.   
 One good implementation for this is [RxJava](https://github.com/ReactiveX/RxJava).  
 In contrast to the [java.util.concurrent.Future](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Future.html) provided in the SDK this Future is designed for non-blocking operation. The idea is to let the user/developer decide whether to block for an answer to have the answer passed as an event via one of the several subscription possibilities.   
 ##Examples
