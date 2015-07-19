@@ -2,13 +2,12 @@
 The Future/Promise concept is the way to separate the execution/job side (Promise) from the client/receiver side (Future).  
 The following simple example illustrates the concept.  
 We have a method that returns a Future that some time in the future will hold a string containing the echoed name provided to the method.  
-The pseudo-code _pauseRandomTime()_ is to give a feel that the job takes some time to execute.
 ```java
 public Future<String> echoName(String name) {
     Promise<String> promise = Promise.apply();
     new Thread() {
         public void run() {
-            //illustrates some execution time            
+            //pseudo-code to illustrate some execution time            
             pauseRandomTime(); 
             //the actual response
             promise.success("Hello " + name);
