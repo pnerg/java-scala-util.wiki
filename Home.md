@@ -9,6 +9,9 @@ They represent various use cases, such as containing one or zero value (Option),
 * [Try/Success/Failure](https://github.com/pnerg/java-scala-util/wiki/try)
 * [Either/Left/Right](https://github.com/pnerg/java-scala-util/wiki/either)
 
+For proper decoupling when performing asynchronous operations the Promise/Future concept is introduced.  
+* [Promise/Future](https://github.com/pnerg/java-scala-util/wiki/Future)
+
 ## Requirements
 
 Java 8 is required as the code builds heavily on [Lambda](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html) and the new [functional interfaces](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) provided with Java 8.
