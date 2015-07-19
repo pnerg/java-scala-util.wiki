@@ -75,7 +75,7 @@ Now this may seem completely out of place but let's take this simple example whe
 ```java
 Future<String> future = ...
 //our mapping function simply takes the length of the string
-Future<Integer> mapped =  = future..map(s -> s.length());
+Future<Integer> mapped =  = future.map(s -> s.length());
 mapped.onSuccess(length -> System.out.println("The string was this long:"+length));
 ```
 There's still no data in the _Future_ until it has been completed but when the original _Future_ is completed with a _String_ our mapped one is immediately completed with an _Integer_ representing the length of the string.  
