@@ -49,7 +49,7 @@ public static Future<Integer> square(int value) {
     return p.future();
 }
 ```
-Or one uses the build in executor:  
+Or one uses the built in executor:  
 ```java
 public static Future<Integer> square(int value) {
     return executor.execute(() -> value * value);
@@ -140,5 +140,5 @@ System.out.println(mapped.result(5, TimeUnit.SECONDS));
 Now we have a piece of code that will take future1, flat map it with future2 by applying the _map_ method on future2 providing the value1 to sum with value2.   
 Tricky?  
 It deserves some meditation to get around but can prove to be a powerful tool once you get the hang of it.  
-The result, well it will of course print 13 (2*2 + 3*3).   
+The result, well it will of course print 13 (2x2 + 3x3).   
 Don't believe me? Try out yourself.
