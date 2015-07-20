@@ -113,4 +113,32 @@ Future<Integer> mapped = future.map(s -> s.length());
 mapped.onSuccess(length -> System.out.println("The string was this long:"+length));
 ```
 There's still no data in the _Future_ until it has been completed but when the original _Future_ is completed with a _String_ our mapped one is immediately completed with an _Integer_ representing the length of the string.  
- 
+
+### Flattening the Future
+Let's consider a situation where we have two Future instances expected to contain an integer.   
+Now we want to sum the values of the integers-to-be. One can of course go about and wait for the futures to finish, either via registering a onSuccess handler or blocking and waiting for a response.  
+A neater way is to map the two futures into a new future containing the sum of the two values-to-be.  
+Let's use the _square_ method from an earlier example on this page to create two futures.  
+
+```java
+Future<Integer> f1 = square(2);
+Future<Integer> f2 = square(3);
+```
+Now how to sum these?   
+Simply applying map won't do:   
+```java
+Future<Future<Object>> map = f1.map(v1 -> f2.map(v2 -> v1 + v2))
+```
+We tried to map future1 to get it's value and then use that value to map a sum with the value from future2.   
+It did get us somewhere but left us with a Future containing another Future.  
+What we want is to flat map the future.  
+
+```java
+Future<Object> mapped = f1.flatMap(v1 -> f2.map(v2 -> v1 + v2));
+System.out.println(mapped.result(5, TimeUnit.SECONDS));
+```
+Now we have a piece of code that will take future1, flat map it with future2 by applying the _map_ method on future2 providing the value1 to sum with value2.   
+Tricky?  
+It deserves some meditation to get around but can prove to be a powerful tool once you get the hang of it.  
+The result, well it will of course print 13 (2*2 + 3*3).   
+Don't believe me? Try out yourself.
