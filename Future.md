@@ -31,6 +31,40 @@ The purpose is to have a placeholder for a value from an asynchronous computatio
 The Future is designed for a single value response, if you are looking for a mechanism to provide 0..n amount of responses I'd suggest you look at the _Observable_ mechanism provided in the reactive pattern.   
 One good implementation for this is [RxJava](https://github.com/ReactiveX/RxJava).  
 In contrast to the [java.util.concurrent.Future](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Future.html) provided in the SDK this Future is designed for non-blocking operation. The idea is to let the user/developer decide whether to block for an answer to have the answer passed as an event via one of the several subscription possibilities.   
+
+##The Executor
+One can go about to manually create Promise/Future pairs and allocate threads to execute the Promise.  
+Or one can use the provided specialized _Executor_.  
+Let's take this case study where we have a method _square_ that is supposed to deliver a _Future_ containing the result of squaring the provided value.
+I.e. the signature is:
+
+```java
+Future<Integer> square(int value)
+```
+Now one could go off and implement it like this:  
+```java
+public static Future<Integer> square(int value) {
+    Promise<Integer> p = Promise.apply();
+    new Thread(() -> p.success(value * value)).run();
+    return p.future();
+}
+```
+Or one uses the build in executor:  
+```java
+public static Future<Integer> square(int value) {
+    return executor.execute(() -> value * value);
+}
+```
+The Executor instance is created from the _Executors_ class.   
+E.g.:  
+```java
+Executor executor = Executors.createCachedThreadPoolExecutor(r -> new Thread(r))
+```
+Though it's recommended to always provide a proper _ThreadFactory_ with the purpose of naming the threads for traceability.  
+A neater way would be:   
+```java
+Executor executor = Executors.createCachedThreadPoolExecutor(new NamedSequenceThreadFactory("SquareExecutor"));
+```
 ##Examples
 
 ###Asynchronous/event based responses
