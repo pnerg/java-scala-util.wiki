@@ -16,7 +16,7 @@ Null values are not allowed as they're by default a non-value and therefore are 
 Creating _Options_ of type _Some_ is straightforward.  
 Either use the implementation directly:  
 ```java
-Option<String> option = new Some("Peter is Great!");
+Option<String> option = new Some<>("Peter is Great!");
 ```  
 or use the factory/apply method from _Option_:  
 ```java
