@@ -1,1 +1,0 @@
-* [Future/Promise](#Future/Promise)
