@@ -5,14 +5,12 @@ We have a method that returns a Future that some time in the future will hold a 
 ```java
 public Future<String> echoName(String name) {
     Promise<String> promise = Promise.apply();
-    new Thread() {
-        public void run() {
-            //pseudo-code to illustrate some execution time            
-            pauseRandomTime(); 
-            //the actual response
-            promise.success("Hello " + name);
-        };
-    }.run();
+    new Thread(() -> {
+       // pseudo-code to illustrate some execution time
+       pauseRandomTime();
+       // the actual response
+       promise.success("Hello " + name);
+    }).run();
     return promise.future();
 }
 ```
