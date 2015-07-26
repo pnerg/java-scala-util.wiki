@@ -22,6 +22,6 @@ The companion classes provided by the library are:
 * FutureCompanion
 * OptionCompanion
 * PromiseCompanion
-
-Refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/) for details
 * TryCompanion
+
+Refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/) for details.
