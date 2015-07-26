@@ -121,10 +121,12 @@ We can now apply this to the previous [example](Try#Replacing throws).
 
 ```java
 public Try<String> readFirstLineFromFile(String file) {
-  //the surrounding try is only to get auto-close on the reader
-  try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
-    return Try(() -> r.readLine());
-  }
+  return Try(() -> {
+     //the surrounding try-with-resources is only to get auto-close on the reader
+     try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
+        return r.readLine();
+     }
+  });
 }
 ```
 
