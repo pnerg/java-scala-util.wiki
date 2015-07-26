@@ -115,7 +115,7 @@ This however requires you to statically import the proper methods from the [comp
 ```java
 import static javascalautils.TryCompanion.Try;
 
-Try<Double> random = Try.apply(() -> 9/0);
+Try<Integer> t = Try(() -> 9/0);
 ```
 We can now apply this to the previous [example](Try#Replacing throws). 
 
