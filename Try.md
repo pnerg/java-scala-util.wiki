@@ -86,7 +86,7 @@ catch(IOException ex) {
 
 A small modification to the method could be:
 ```java
-public Try<String> readFirstLineFromFile(String file) throws FileNotFoundException, IOException {
+public Try<String> readFirstLineFromFile(String file) {
   try {
     try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
       return Try.apply(r.readLine());
@@ -100,6 +100,27 @@ Then performing the same usage pattern would yield:
 ```java
 String s = readFirstLineFromFile("somefile.txt").getOrElse(() -> "Some default text");
 ```
+
+###Auto-managing Exceptions
+The previous [example](Try#Replacing throws) showed how one can replace throwing exceptions by using thy Try as return type.   
+Let's take that example a bit further and skip the entire exception management entirely by auto-catching any exceptions and automatically returning either a *Success* or a *Failure*.   
+The method for that is *Try.apply(ThrowableFunction0)*.  The *ThrowableFunction0* class is a *Functional* interface that allows for throwing checked exceptions. 
+These simple examples illustrate how to use the *apply* method and providing it with a Lambda expression acting as the function. The second statement will result in a division-by-zero hence an exception is raised.
+```java
+Try<Integer> resultSuccess = Try.apply(() -> 9 / 3); // results in Success(3)
+Try<Integer> resultFailure = Try.apply(() -> 9 / 0); // results in Failure(ArithmeticException)
+```
+We can now apply this to the previous [example](Try#Replacing throws). 
+
+```java
+public Try<String> readFirstLineFromFile(String file) {
+  //the surrounding try is only to get auto-close on the reader
+  try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
+    return Try.apply(() -> r.readLine());
+  }
+}
+```
+
 ###Dealing with multiple responses
 Let's say you have a program that concurrently performs some calculation and has stored the result as _Try_ instances in a list.  
 Using Java 8 and Lambda you can now do really nice constructs.
