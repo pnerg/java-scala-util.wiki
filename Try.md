@@ -110,13 +110,20 @@ These simple examples illustrate how to use the *apply* method and providing it 
 Try<Integer> resultSuccess = Try.apply(() -> 9 / 3); // results in Success(3)
 Try<Integer> resultFailure = Try.apply(() -> 9 / 0); // results in Failure(ArithmeticException)
 ```
+To make it even more concise we can create *Try* instances just by using *Try(ThrowableFunction0)*.  
+This however requires you to statically import the proper methods from the [companion class](Companion-Classes) related to *Try*.
+```java
+import static javascalautils.TryCompanion.Try;
+
+Try<Double> random = Try.apply(() -> 9/0);
+```
 We can now apply this to the previous [example](Try#Replacing throws). 
 
 ```java
 public Try<String> readFirstLineFromFile(String file) {
   //the surrounding try is only to get auto-close on the reader
   try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
-    return Try.apply(() -> r.readLine());
+    return Try(() -> r.readLine());
   }
 }
 ```
