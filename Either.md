@@ -6,7 +6,11 @@ This is what is called a disjoint union, meaning that the _Either_ will never co
 The use case could be to supply a response that could be of either two types or equally an argument to a method that could be of either two types.  
 
 In contrast to _Try_ and _Option_ the _Either_ cannot directly be used as a collection (i.e iterate over it). This is due to that _Either_ is unbiased as to which of _Left_, _Right_ it represents.  
-To get access to the data represented by the _Either_ you as a programmer have to decide to work with either the _Left_ or _Right_ side. More on this in the examples.
+To get access to the data represented by the _Either_ you as a programmer have to decide to work with either the _Left_ or _Right_ side. More on this in the examples.  
+
+The examples provided on this Wiki are only a subset of the full functionality.  
+For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
+
 
 ##Left
 ```java
