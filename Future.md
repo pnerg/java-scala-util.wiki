@@ -15,6 +15,9 @@ public Future<String> echoName(String name) {
 }
 ```
 
+The examples provided on this Wiki are only a subset of the full functionality.  
+For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
+
 
 ##Promise
 The Promise is the promise to deliver a value at some time in the future.  
