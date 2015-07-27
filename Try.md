@@ -18,7 +18,10 @@ Try<SomeData> result = executeSomeOp(SomeInput value);
 ```
 The benefit with the above approach is that the the method _executeSomeOp_ can now be chained into multi-threaded construct that for example produces a Stream of _Try<SomeData>_. There's no exception raised from the method hence it will not stop execution. 
 
-Now the idea is not to go ballistics and replace every throw of an exception with returning _Try_ instances. It's as everything else a tool that should be used where it fits best.
+Now the idea is not to go ballistics and replace every throw of an exception with returning _Try_ instances. It's as everything else a tool that should be used where it fits best.  
+
+The examples provided on this Wiki are only a subset of the full functionality.  
+For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
 
 ##Success
 Represents the 'successful' implementation of _Try_.  
