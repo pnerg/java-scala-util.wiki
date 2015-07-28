@@ -6,5 +6,5 @@ They represent various use cases, such as containing one or zero value (Option),
 * [Either/Left/Right](https://github.com/pnerg/java-scala-util/wiki/either)
 
 It is possible to make transitions between the container types.  
-This image of the transitions aims to illustrate the transitions that can be made and where they lead.  
+This image below aims to illustrate the transitions that can be made and where they lead.  
 ![Transitions](https://github.com/pnerg/java-scala-util/blob/master/src/main/javadoc/doc-files/transitions.png)
