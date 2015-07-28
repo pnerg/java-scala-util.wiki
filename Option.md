@@ -26,6 +26,19 @@ or use the factory/apply method from _Option_:
 Option<String> option = Option.apply("Peter is Great!");
 ```
 
+or one can add that Scala look-and-feel by importing helper methods from the [companion class](Companion-Classes)  
+```java
+import static javascalautils.OptionCompanion.Option;
+
+Option<String> option = Option("Peter is Great!");
+```  
+```java
+import static javascalautils.OptionCompanion.Some;
+
+Option<String> option = Some("Peter is Great!");
+```  
+
+
 ## None
 Represents an empty _Option_.  
 Empty in the sense of not holding any value. In Java you would normally represent this by null.  
@@ -44,6 +57,14 @@ or can use the _apply_ method and supply null.
 ```java
 Option<String> option = Option.apply(null);
 ```  
+
+or one can add that Scala look-and-feel by importing helper methods from the [companion class](Companion-Classes)  
+```java
+import static javascalautils.OptionCompanion.None;
+
+Option<String> option = None();
+```  
+
 Note the null value provided to apply will yield an _Option_ of type _None_.  
 Any of the factory methods (apply/empty) methods is preferred as it will return the singleton _None_ since it anyways cannot represent a state, therefore reducing creation of unnecessary object instances.
 
