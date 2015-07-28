@@ -7,4 +7,4 @@ They represent various use cases, such as containing one or zero value (Option),
 
 It is possible to make transitions between the container types.  
 This image of the transitions aims to illustrate the transitions that can be made and where they lead.  
-![Transitions](https://drive.google.com/file/d/0B2sfRBdwqMkMOGRKMDFpamFxNjg/view?usp=sharing)
+![Transitions](https://github.com/pnerg/java-scala-util/blob/master/src/main/javadoc/doc-files/transitions.png)
