@@ -7,7 +7,7 @@ The purpose is of _Optional/Some/None_ pattern is to replace the ugly null check
 
 An example is the Map interface in Java. Performing a get(...) on the Map will yield either the value of the key or null in case no such key exists.
 
-In Scala you'll get an _Option_ which may contain a value or _None_ in case there was no such key.  
+In Scala you'll get an _Option_ which may contain a value (*Some*) or _None_ in case there was no such key.  
 
 The examples provided on this Wiki are only a subset of the full functionality.  
 For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
