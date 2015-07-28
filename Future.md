@@ -88,7 +88,7 @@ future.onFailure(ex -> System.out.println(ex.getMessage()));
 Of course both listeners can be installed on the same Future. In fact one can install multiple listeners of the same type to the Future. Thus multiple clients can receive notifications from the same Future instance.  
 
 Should one want to get notified of either outcome successful/failure then there is the possibility to install a handler that listens to both outcomes.  
-Using the _onComplete_ you'll get a _Try<T>_ handed to you letting you decide whether it's a success/failure.
+Using the _onComplete_ you'll get a [Try<T>](Try)handed to you letting you decide whether it's a success/failure.
 ```java
 future.onComplete(t -> System.out.println(t.isSuccess()));
 ```
