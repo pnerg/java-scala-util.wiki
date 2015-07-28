@@ -55,6 +55,14 @@ Or one uses the built in executor:
 public static Future<Integer> square(int value) {
     return executor.execute(() -> value * value);
 }
+
+Or one can let the *Future* automatically perform its execution.  
+```java
+public static Future<Integer> square(int value) {
+    return Future(() -> value * value);
+}
+This is explained further down in the examples.  
+
 ```
 The Executor instance is created from the _Executors_ class.   
 E.g.:  
