@@ -132,7 +132,14 @@ public Try<String> readFirstLineFromFile(String file) {
   });
 }
 ```
-
+This example is taken from the [Executors](https://github.com/pnerg/java-scala-util/blob/master/src/main/java/javascalautils/concurrent/Executors.java) class.  
+We try to create an instance of a class specified by a system property and then cast that class to *Executor*, should that fail we have a *Failure* at hand and the *orElse* part is executed returning the default *Executor* instance. Not a single if-else-then construct. I.e. a more functional approach.
+```java
+private static Executor createDefaultExecutor() {
+    Try<Executor> t = Try(() -> (Executor) Class.forName(System.getProperty("javascalautils.concurrent.executorprovider")).newInstance());
+    return t.getOrElse(() -> createCachedThreadPoolExecutor(new NamedSequenceThreadFactory("Executors-Default")));
+}
+```
 ###Dealing with multiple responses
 Let's say you have a program that concurrently performs some calculation and has stored the result as _Try_ instances in a list.  
 Using Java 8 and Lambda you can now do really nice constructs.
