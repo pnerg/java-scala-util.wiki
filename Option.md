@@ -1,7 +1,7 @@
 #Option
 Represents optional values.  
-Instances of _Option_ are either an instance of Some or None.
-Some holds a non-null value whilst None holds no value.
+Instances of _Option_ are either an instance of *Some* or *None*.
+*Some* holds a non-null value whilst *None* holds no value.
 
 The purpose is of _Optional/Some/None_ pattern is to replace the ugly null checking that one is forced to in Java.
 
