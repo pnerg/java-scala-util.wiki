@@ -143,3 +143,29 @@ Tricky?
 It deserves some meditation to get around but can prove to be a powerful tool once you get the hang of it.  
 The result, well it will of course print 13 (2x2 + 3x3).   
 Don't believe me? Try out yourself.
+
+###Auto-generation and execution of Future
+In addition to manually using the *Executor* class for performing asynchronous computations one can let the *Future* class deal with that automatically.  
+This is done by using *Future.apply(...)* or statically importing the *Future* method from the [companion class](Companion-Classes) to the *Future*.
+
+```java
+import static javascalautils.FutureCompanion.Future;
+ 
+Future<Integer> resultSuccess = Future(() -> 9 / 3); // The Future will at some point contain: Success(3)
+Future<Integer> resultFailure = Future(() -> 9 / 0); // The Future will at some point contain: Failure(ArithmeticException)
+```
+
+or re-writing one of the examples from [Try](Try) to become asynchronous.  
+Note that the threading/execution is managed automatically as well as any exception handling.  
+A successful execution will result in a *Future* containing the first line of the file, whilst any exception will render in a failed *Future* containing the raised exception.
+
+```java
+public static Future<String> readFirstLineFromFile(String file) {
+   return Future(() -> {
+       //the surrounding try-with-resources is only to get auto-close on the reader
+       try (LineNumberReader r = new LineNumberReader(new FileReader(file))) {
+           return r.readLine();
+       }
+   });
+}
+```
