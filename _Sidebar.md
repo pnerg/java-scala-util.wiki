@@ -11,3 +11,4 @@
 * [Companion Classes](Companion-Classes)
 * [License](License)
 * Chat room for the project: [![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/pnerg/java-scala-util?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
+* Continuous Integration: [![Build Status](https://travis-ci.org/pnerg/java-scala-util.svg)](https://travis-ci.org/pnerg/java-scala-util)
