@@ -203,5 +203,5 @@ The example below takes a Stream of strings and applies a function that counts t
 The trick is that the function in applied in parallel and yields a _Future_ containing a Stream with the mapped data.
 ```java
 Stream<String> stream = Stream.of("Peter", "was", "here");
-Future<Stream<Integer>> future = Future.traverse(stream, v -> apply(() -> v.length()));
+Future<Stream<Integer>> future = Future.traverse(stream, v -> Future(() -> v.length()));
 ```
