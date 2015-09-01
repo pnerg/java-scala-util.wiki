@@ -185,3 +185,23 @@ Tricky?
 It deserves some meditation to get around but can prove to be a powerful tool once you get the hang of it.  
 The result, well it will of course print 13 (2x2 + 3x3).   
 Don't believe me? Try out yourself.
+
+### Stream of Futures to Stream of values
+
+In the scenario where you have a list or stream of _Futures_, they can be turned into a single _Future_ with a Stream with all the results from the _Futures_.   
+This allows for easy management of multiple Futures.   
+Example:
+```java
+List<Future<String> list = ....
+Future<Stream<String>> future = Future.sequence(list.stream());
+```
+
+### Parallel mapping data
+The _traverse_ operation takes a Stream of data and applies a function to all data in parallel.  
+The level of parallelism is determined by the amount of free threads in the executor pool.
+The example below takes a Stream of strings and applies a function that counts the length of each string.  
+The trick is that the function in applied in parallel and yields a _Future_ containing a Stream with the mapped data.
+```java
+Stream<String> stream = Stream.of("Peter", "was", "here");
+Future<Stream<Integer>> future = Future.traverse(stream, v -> apply(() -> v.length()));
+```
