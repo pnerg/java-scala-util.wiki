@@ -126,7 +126,14 @@ One can in a single statement replace the if-null-then-default code construct by
 Option<String> option = ...;   
 String value = option.getOrElse(() -> "Some default value");
 ```
-
+###Mapping Options
+Another example of using the _Option_ is to translate it to something else, i.e. apply a mapping function.  
+In the code example below we apply a count of the string data thus rendering an _Option_ of Integer type.  
+Now the result depends of course on the original option. If it was _None_ then the result is of course _None_. In case of _Some_ a new _Some_ is rendered containing the result of the mapping function.
+```java
+Option<String> option = ...;   
+Option<Integer> o = option.map(s -> s.length());
+```
 ##Why not Optional
 In Java8 Oracle has released their own version called [Optional](https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html). So why not use it?   
 I personally don't like it. First off it's not an Iterable nor does it provide access to the Stream API.   
