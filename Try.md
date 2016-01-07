@@ -37,7 +37,7 @@ One can provide _null_ values when creating _Success_ instances.
 
 ##Failure
 Represents the 'failed' implementation of _Try_.  
-Creating _Success_ instances can be done directly: 
+Creating _Failure_ instances can be done directly: 
 ```java
 Try<String> t = new Failure<>(new Exception("Error, terror"));
 ```
