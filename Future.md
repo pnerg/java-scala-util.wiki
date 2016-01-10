@@ -21,21 +21,21 @@ The examples provided on this Wiki are only a subset of the full functionality.
 For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
 
 
-##Promise
+## Promise
 The Promise is the promise to deliver a value at some time in the future.  
 This is the handle the actual computation side of of the job uses. Once a job is finished it will report the outcome to the Promise which in turn relays it to the Future the client/application is monitoring.  
 A promise can be fulfilled either by invoking _success_ or _failure_ but not both. Nor can _success_/_failure_ be invoked twice.  
 The principle is that a Promise will deliver exactly one successful or failure response.  
 The successful response is of any type whilst the failure is expected to be of type (or subclass of) Throwable.
 
-##Future
+## Future
 The Future is the bearer of a value-to-be, an execution yet to be finished.  
 The purpose is to have a placeholder for a value from an asynchronous computation.  
 The Future is designed for a single value response, if you are looking for a mechanism to provide 0..n amount of responses I'd suggest you look at the _Observable_ mechanism provided in the reactive pattern.   
 One good implementation for this is [RxJava](https://github.com/ReactiveX/RxJava).  
 In contrast to the [java.util.concurrent.Future](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Future.html) provided in the SDK this Future is designed for non-blocking operation. The idea is to let the user/developer decide whether to block for an answer or to have the answer passed as an event via one of the several subscription possibilities.   
 
-##The Executor
+## The Executor
 One can go about to manually create Promise/Future pairs and allocate threads to execute the Promise.  
 Or one can use the provided specialized _Executor_.  
 Let's take this case study where we have a method _square_ that is supposed to deliver a _Future_ containing the result of squaring the provided value.
@@ -78,7 +78,7 @@ A neater way would be:
 Executor executor = Executors.createCachedThreadPoolExecutor(new NamedSequenceThreadFactory("SquareExecutor"));
 ```
 
-###Auto-generation and execution of Future
+### Auto-generation and execution of Future
 In addition to manually using the *Executor* class for performing asynchronous computations one can let the *Future* class deal with that automatically.  
 This is done by using *Future.apply(...)* or statically importing the *Future* method from the [companion class](Companion-Classes) to the *Future*.
 
@@ -108,9 +108,9 @@ The flow for executing the above code snippet can be illustrated by the followin
 
 ![](https://github.com/pnerg/java-scala-util/blob/master/src/main/javadoc/javascalautils/concurrent/doc-files/flowchart-future-autoexecute.png)
 
-##Examples
+## Examples
 
-###Asynchronous/event based responses
+### Asynchronous/event based responses
 As mentioned the difference to the Future provided in the Java SDK this implementation is by nature non-blocking.   
 The way to receive the responses is via a series of event handlers.  
 One can choose which types of responses to receive notification for: successful, failure or a combination of both.
@@ -135,7 +135,23 @@ Using the _onComplete_ you'll get a [Try<T>](Try) handed to you letting you deci
 future.onComplete(t -> System.out.println(t.isSuccess()));
 ```
 
-###Blocking responses
+### Side effecting functions without return type
+For situations where you want to apply a function that has a side effect but now return type there's a special method on the _FutureCompanion_ class.  
+The purpose is to allow the user to invoke a side-effecting function that may succeed/fail but has now return type.  
+E.g. deleting something from a database may not have an interesting return type.  
+One is only interested of the outcome, _Success_/_Failure_.  
+The following example illustrates some pseudo-code that performs a deletion in some database.  
+The delete operation may potentially fail with an exception but we're not interested in any return data.  
+The construct will return result in _Unit_ in case of successful, else a _Failure_ with the exception.
+```java
+import static javascalautils.concurrent.FutureCompanion.Future;
+
+Future<Unit> f = Future(() -> {
+  database.delete(someId);
+});
+```
+
+### Blocking responses
 For convenience the Future provides a blocking method allowing the user to block for the response.  
 Whilst this is against the reactive principles it might sometimes be necessary if the rest of your application anyways is synchronous by nature.  
 The method _result_ allows you to block for a result for a provided duration.   
