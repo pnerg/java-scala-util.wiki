@@ -160,8 +160,19 @@ Any successful result is produced as a return whilst failure responses are throw
 Future<String> future = ...
 String result = future.result(5, TimeUnit.SECONDS);
 ```
+or using a _Duration_
+```java
+String result = future.result(Duration.ofSeconds(5));
+```
 
-###Mapping Futures
+Another approach is to use the _ready_ method. Just like _result_ it will wait for a provided duration. But the difference is that the method will not return the value of the result nor throw the exception of the failure.  
+The method only blocks and waits for the _Future_ to complete. If completed in time it will return _this_ else a _TimeoutException_ is raised.  
+E.g. using the _Future_ declare above.
+```java
+Future<String> result = future.ready(Duration.ofSeconds(5));
+```
+
+### Mapping Futures
 One intriguing concept is to map a _Future_ to some other _Future_.   
 Now this may seem completely out of place but let's take this simple example where we have a _Future_ of the type _String_ which we intend to make to a _Future_ of numerical type.
 
