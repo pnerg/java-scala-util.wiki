@@ -140,7 +140,23 @@ private static Executor createDefaultExecutor() {
     return t.getOrElse(() -> createCachedThreadPoolExecutor(new NamedSequenceThreadFactory("Executors-Default")));
 }
 ```
-###Dealing with multiple responses
+### Side effecting functions without return type
+For situations where you want to apply a function that has a side effect but now return type there's a special method on the _TryCompanion_ class.  
+The purpose is to allow the user to invoke a side-effecting function that may succeed/fail but has now return type.  
+E.g. deleting something from a database may not have an interesting return type.  
+One is only interested of the outcome, _Success_/_Failure_.  
+The following example illustrates some pseudo-code that performs a deletion in some database.  
+The delete operation may potentially fail with an exception but we're not interested in any return data.  
+The construct will return _Some(Unit)_ in case of successful, else a _Failure_ with the exception.
+```java
+import static javascalautils.TryCompanion.Try;
+
+Try<Unit> t = Try(() -> {
+  database.delete(someId);
+});
+```
+
+### Dealing with multiple responses
 Let's say you have a program that concurrently performs some calculation and has stored the result as _Try_ instances in a list.  
 Using Java 8 and Lambda you can now do really nice constructs.
 ```java
