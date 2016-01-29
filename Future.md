@@ -10,7 +10,7 @@ public Future<String> echoName(String name) {
        pauseRandomTime();
        // the actual response
        promise.success("Hello " + name);
-    }).run();
+    }).start();
     return promise.future();
 }
 ```
@@ -48,7 +48,7 @@ Now one could go off and implement it like this:
 ```java
 public static Future<Integer> square(int value) {
     Promise<Integer> p = Promise.apply();
-    new Thread(() -> p.success(value * value)).run();
+    new Thread(() -> p.success(value * value)).start();
     return p.future();
 }
 ```
