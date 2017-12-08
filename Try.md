@@ -1,4 +1,4 @@
-#Try
+# Try
 The _Try_ type represents a computation that may either result in an exception, or return a successfully computed value.   
 Typical use case is situations where parallel computation takes place resulting in more than one response where it's possible that one or more computations fail.  
 Though it might not be desirable to raise an exception for failed computations hence the _Try_ acts a place holder for a response that is either failed or successful.  
@@ -23,7 +23,7 @@ Now the idea is not to go ballistics and replace every throw of an exception wit
 The examples provided on this Wiki are only a subset of the full functionality.  
 For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
 
-##Success
+## Success
 Represents the 'successful' implementation of _Try_.  
 Creating _Success_ instances can be done directly: 
 ```java
@@ -35,7 +35,7 @@ Try<String> t = Try.apply("Peter is nice");
 ```
 One can provide _null_ values when creating _Success_ instances. 
 
-##Failure
+## Failure
 Represents the 'failed' implementation of _Try_.  
 Creating _Failure_ instances can be done directly: 
 ```java
@@ -47,9 +47,9 @@ Try<Object> t = Try.apply(new Exception("Things went...kaboom"));
 ```
 Please note that creating an instance of _Failure_ requires providing a non-null Throwable, i.e. _null_ values are not allowed.
 
-##Examples
+## Examples
 
-###Try as Iterable
+### Try as Iterable
 The _Try_ interface extends [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html) thus it can be used in loops as any collection.   
 In practice this means that _Succesful_ behaves as a collection with a single value and _Failure_ is empty.
 
@@ -67,7 +67,7 @@ But since it's an _Iterable_ it can also use the more functional approach:
 t.forEach(s->System.out.println(s));
 ```       
 
-###Replacing throws
+### Replacing throws
 Let's consider a small method that reads the first line in a file and returns that.  
 Could be written as this:  
 ```java
@@ -104,7 +104,7 @@ Then performing the same usage pattern would yield:
 String s = readFirstLineFromFile("somefile.txt").getOrElse(() -> "Some default text");
 ```
 
-###Auto-managing Exceptions
+### Auto-managing Exceptions
 The previous [example](Try#Replacing throws) showed how one can replace throwing exceptions by using thy Try as return type.   
 Let's take that example a bit further and skip the entire exception management entirely by auto-catching any exceptions and automatically returning either a *Success* or a *Failure*.   
 The method for that is *Try.apply(ThrowableFunction0)*.  The *ThrowableFunction0* class is a *Functional* interface that allows for throwing checked exceptions. 
@@ -165,7 +165,7 @@ responses.stream().filter(t -> t.isSuccess()).map(t -> t.orNull()).forEach(s -> 
 ```
 In the example I've filtered and kept all _Success_ values and then mapped them to their values (orNull is just to skip the exception handling) and then printed them.
 
-###Converting a Failure to a Success
+### Converting a Failure to a Success
 Let's say you have a _Try_ that is a _Failure_ and you want to access the wrapped _Throwable_.   
 For this you use the method _failed_, it will return a _Success_ containing the _Throwable_ from your _Failure_.   
 E.g.:
