@@ -12,20 +12,20 @@ The examples provided on this Wiki are only a subset of the full functionality.
 For a complete set of functionality and examples refer to the [Java Doc](http://www.javadoc.io/doc/org.dmonix.functional/java-scala-utils/)
 
 
-##Left
+## Left
 ```java
 Either<InputStream, String> either = new Left<>(new FileInputStream("/foo.bar"));
 ```
 
-##Right
+## Right
 
 ```java
 Either<InputStream, String> either = new Right<>("Right is not Left");
 ```
 
-##Examples
+## Examples
 
-###Getting hold of Left/Right projection
+### Getting hold of Left/Right projection
 Consider the Either in the example:
 ```java
 Either<InputStream, String> either = ...
