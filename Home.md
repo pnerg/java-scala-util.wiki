@@ -16,10 +16,10 @@ For proper decoupling when performing asynchronous operations the Promise/Future
 
 Java 8 is required as the code builds heavily on [Lambda](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html) and the new [functional interfaces](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) provided with Java 8.
 
-##Download
+## Download
 The binaries can be downloaded from [Maven Central](http://search.maven.org/).
 
-###Maven
+### Maven
 ```xml
 <dependency>
     <groupId>org.dmonix.functional</groupId>
@@ -28,12 +28,12 @@ The binaries can be downloaded from [Maven Central](http://search.maven.org/).
 </dependency>
 
 ```
-###Ivy
+### Ivy
 ```xml
 <dependency org="org.dmonix.functional" name="java-scala-utils" rev="1.9"/>
 ```
 
-###Gradle
+### Gradle
 ```
 compile 'org.dmonix.functional:java-scala-utils:1.9'
 ```
