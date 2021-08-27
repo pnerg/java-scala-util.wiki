@@ -83,7 +83,7 @@ In addition to manually using the *Executor* class for performing asynchronous c
 This is done by using *Future.apply(...)* or statically importing the *Future* method from the [companion class](Companion-Classes) to the *Future*.
 
 ```java
-import static javascalautils.FutureCompanion.Future;
+import static javascalautils.concurrent.FutureCompanion.Future;
  
 Future<Integer> resultSuccess = Future(() -> 9 / 3); // The Future will at some point contain: Success(3)
 Future<Integer> resultFailure = Future(() -> 9 / 0); // The Future will at some point contain: Failure(ArithmeticException)
